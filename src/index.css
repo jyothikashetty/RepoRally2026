@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-canvas: #faf9f6;
+  --bg-cool: #f8fafc;
+  --text-ink: #0f172a;
+  --accent-teal: #0d9488;
+  --mint-soft: #ecfdf5;
+  --amber-warm: #d97706;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-ink);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  line-height: 1.55;
+}
+
+.calm-card {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 8px 28px -16px rgba(15, 23, 42, 0.12);
+}
+
+@keyframes gentleFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes pillSpin3D {
+  0% {
+    transform: perspective(600px) rotateY(-12deg) rotateZ(-14deg) translateY(0px);
+  }
+  50% {
+    transform: perspective(600px) rotateY(14deg) rotateZ(8deg) translateY(-5px);
+  }
+  100% {
+    transform: perspective(600px) rotateY(-12deg) rotateZ(-14deg) translateY(0px);
+  }
+}
+
+@keyframes pulseRingOut {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.28);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.28);
+    opacity: 0;
+  }
+}
+
+@keyframes travelDot {
+  0% {
+    transform: translateX(-18px);
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(18px);
+    opacity: 0.2;
+  }
+}
+
+.gentle-float {
+  animation: gentleFloat 4.5s ease-in-out infinite;
+}
+
+.pill-3d-bob {
+  animation: pillSpin3D 5.2s ease-in-out infinite;
+}
+
+.pulse-ring-anim {
+  animation: pulseRingOut 2.4s ease-out infinite;
+}
+
+.travel-dot-anim {
+  animation: travelDot 2s ease-in-out infinite;
+}
+
+.motion-paused *,
+.motion-paused *::before,
+.motion-paused *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid #0d9488;
+  outline-offset: 2px;
+}
